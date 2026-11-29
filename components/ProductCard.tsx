@@ -5,7 +5,7 @@ import { formatVnd, GLASS_BLUR_DATA_URL, listRentPrice } from '@/lib/format';
 import { siteConfig } from '@/lib/site-config';
 import { NhanNoiBat } from '@/components/NhanNoiBat';
 import { NutTui } from '@/components/NutTui';
-import { monTuSanPham } from '@/lib/tui-do-mon';
+import { monTuSanPham, tienCocKemCccd } from '@/lib/tui-do-mon';
 
 /**
  * Thẻ sản phẩm trong lưới. Ảnh khung vòm; mẫu chưa có ảnh -> placeholder thanh lịch.
@@ -23,6 +23,7 @@ export function ProductCard({
   hideNew?: boolean;
 }) {
   const rent = listRentPrice(product);
+  const kemCccd = product.depositPrice > 0 ? tienCocKemCccd(product) : null;
   return (
     <div className="relative group">
       <Link
@@ -59,10 +60,12 @@ export function ProductCard({
               thoại chỉ 1 dòng nên tên áo dài kiểu "AD25 Tịch Nhiên Hồng Ruốc"
               bị cắt mất màu — đúng phần khách cần đọc. Từ sm trở lên giữ min-h
               để các thẻ thẳng hàng. */}
-          <h3 className="line-clamp-2 font-serif text-base leading-snug text-ink transition-colors group-hover:text-accent-dark sm:min-h-[3.1rem] sm:text-lg">
+          <h3 className="line-clamp-2 font-serif text-base leading-snug text-ink transition-colors group-hover:text-accent-dark min-h-[2.75rem] sm:min-h-[3.1rem] sm:text-lg">
             {product.name}
           </h3>
-          <p className="mt-0.5 line-clamp-1 text-xs text-muted">
+          {/* Chiều cao cố định: mẫu không có hãng/size thì dòng này rỗng và
+              bị co về 0, làm dòng giá của thẻ đó lệch so với thẻ bên cạnh. */}
+          <p className="mt-0.5 line-clamp-1 h-4 text-xs leading-4 text-muted">
             {[product.brand, product.sizes.length ? product.sizes.join('/') : null]
               .filter(Boolean)
               .join(' · ') || ' '}
@@ -111,6 +114,17 @@ export function ProductCard({
               Phí cọc:{' '}
               <span className="font-semibold text-ink">
                 {formatVnd(product.depositPrice)}
+              </span>
+            </p>
+          )}
+          {/* Mẫu được cọc CCCD (quy tắc ở tienCocKemCccd, chủ shop 30/11/2026):
+              hiện ngay trên thẻ để khách lướt lưới là thấy. Chữ ngắn cho vừa ô
+              hẹp nhất trên điện thoại (~134px). */}
+          {kemCccd != null && (
+            <p className="mt-0.5 whitespace-nowrap text-xs text-muted sm:text-sm">
+              Hoặc:{' '}
+              <span className="font-semibold text-ink">
+                {kemCccd > 0 ? `${kemCccd / 1000}k + CCCD` : 'Cọc CCCD'}
               </span>
             </p>
           )}

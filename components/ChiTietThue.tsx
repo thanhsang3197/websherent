@@ -33,7 +33,7 @@ export function ChiTietThue({
   gia1Ngay,
   gia3Ngay,
   coc,
-  cocCccd = false,
+  kemCccd = null,
   giaTag,
 }: {
   /** Món gốc (tên, mã, ảnh…); giá + số ngày sẽ lấy theo ô khách chọn. */
@@ -41,8 +41,9 @@ export function ChiTietThue({
   gia1Ngay: number | null;
   gia3Ngay: number;
   coc: number;
-  /** Cho phép cọc bằng CCCD thay tiền — quy tắc ở `choCocCccd` (lib/tui-do-mon). */
-  cocCccd?: boolean;
+  /** Tiền cọc kèm CCCD (0 = chỉ CCCD, 100k = 100k + CCCD); `null` = chỉ cọc
+   *  tiền. Quy tắc ở `tienCocKemCccd` (lib/tui-do-mon). */
+  kemCccd?: number | null;
   giaTag: number | null;
 }) {
   const tui = useTuiDo();
@@ -55,12 +56,15 @@ export function ChiTietThue({
   const soNgay: 1 | 3 = !co1Ngay ? 3 : trongTui ? trongTui.days : chon;
   // Hình thức cọc: cũng đi theo vào túi + tin nhắn, bám theo túi như số ngày.
   const [chonCccd, setChonCccd] = useState(false);
+  const cocCccd = kemCccd != null;
+  const tienKem = kemCccd ?? 0;
   const laCccd = cocCccd && (trongTui ? !!trongTui.cocCccd : chonCccd);
   const theoNgay = (d: 1 | 3, cccd: boolean = laCccd): MonTrongTui => ({
     ...mon,
     days: d,
     price: d === 1 && gia1Ngay != null ? gia1Ngay : gia3Ngay,
     cocCccd: cocCccd && cccd ? true : undefined,
+    tienKemCccd: cocCccd && cccd && tienKem > 0 ? tienKem : undefined,
   });
   const monChon = theoNgay(soNgay);
   const { conThieu, soMauTinh } = tamTinh(tui);
@@ -79,7 +83,7 @@ export function ChiTietThue({
   const tinNhan =
     `Chào ${siteConfig.name}, mình muốn hỏi mẫu ${mon.name} (mã ${mon.id})` +
     `${mon.size ? `, size ${mon.size}` : ''}, thuê ${soNgay} ngày` +
-    `${cocCccd ? `, cọc ${laCccd ? 'bằng CCCD' : `tiền ${formatVnd(coc)}`}` : ''}.\n${dongNgayTinNhan(ngay)}`;
+    `${cocCccd ? `, cọc ${laCccd ? (tienKem > 0 ? `${formatVnd(tienKem)} + CCCD` : 'bằng CCCD') : `tiền ${formatVnd(coc)}`}` : ''}.\n${dongNgayTinNhan(ngay)}`;
 
   const bamTui = (el: HTMLElement) => {
     const them = !trongTui;
@@ -130,20 +134,31 @@ export function ChiTietThue({
             <dt className="flex items-start gap-2">
               <IconCccd />
               <span className="leading-snug">
-                <b className="text-ink">Mẫu này không cần cọc tiền</b>
-                <span className="block text-muted">
-                  Để lại CCCD, trả đồ là em gửi lại ạ.
-                </span>
+                {tienKem > 0 ? (
+                  <>
+                    <b className="text-ink">Mẫu này cọc chỉ {formatVnd(tienKem)} + CCCD</b>
+                    <span className="block text-muted">
+                      Thay cho cọc {formatVnd(coc)}, hoàn trả cọc và CCCD khi trả đồ.
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    <b className="text-ink">Mẫu này không cần cọc tiền</b>
+                    <span className="block text-muted">
+                      Để lại CCCD thay tiền cọc, hoàn trả khi trả đồ.
+                    </span>
+                  </>
+                )}
               </span>
             </dt>
             <dd className="mt-3 grid grid-cols-2 gap-2" role="radiogroup" aria-label="Chọn hình thức cọc">
               <button type="button" role="radio" aria-checked={laCccd} onClick={() => doiCoc(true)} className={oCoc(laCccd)}>
-                <span className="text-xs">Không mất tiền cọc</span>
-                <span className="font-bold">Cọc CCCD</span>
+                <span className="text-sm">{tienKem > 0 ? 'Cọc nhẹ' : 'Không mất tiền cọc'}</span>
+                <span className="text-base font-bold">{tienKem > 0 ? `${formatVnd(tienKem)} + CCCD` : 'Cọc CCCD'}</span>
               </button>
               <button type="button" role="radio" aria-checked={!laCccd} onClick={() => doiCoc(false)} className={oCoc(!laCccd)}>
-                <span className="text-xs">Hoặc cọc tiền</span>
-                <span className="font-bold">{formatVnd(coc)}</span>
+                <span className="text-sm">Hoặc cọc tiền</span>
+                <span className="text-base font-bold">{formatVnd(coc)}</span>
               </button>
             </dd>
           </div>

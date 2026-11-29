@@ -18,7 +18,7 @@ import { productJsonLd, breadcrumbJsonLd, absoluteUrl } from '@/lib/schema';
 import { JsonLd } from '@/components/JsonLd';
 import { ChiTietThue } from '@/components/ChiTietThue';
 import { NutTrenAnh } from '@/components/NutTrenAnh';
-import { monTuSanPham, choCocCccd } from '@/lib/tui-do-mon';
+import { monTuSanPham, tienCocKemCccd } from '@/lib/tui-do-mon';
 import { KhachThatNho } from '@/components/KhachThatNho';
 import { ProductGallery } from '@/components/ProductGallery';
 import { TieuDeMotDong } from '@/components/TieuDeMotDong';
@@ -227,9 +227,9 @@ export default async function ProductPage({
             gia1Ngay={product.rentPrice1Day ?? null}
             gia3Ngay={product.rentPrice}
             coc={product.depositPrice}
-            // Áo dài thuê 1 ngày ≤ 80k và mọi pháp phục được chọn cọc CCCD
-            // (quy tắc nằm ở choCocCccd, chủ shop chốt 27/11/2026).
-            cocCccd={choCocCccd(product)}
+            // Áo dài / pháp phục cọc 200k -> CCCD; cọc 300k -> 100k + CCCD
+            // (quy tắc nằm ở tienCocKemCccd, chủ shop chốt 30/11/2026).
+            kemCccd={tienCocKemCccd(product)}
             giaTag={product.tagPrice ?? null}
           />
 

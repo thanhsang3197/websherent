@@ -28,8 +28,10 @@ export interface MonTrongTui {
   price: number;
   days: 1 | 3;
   deposit: number;
-  /** Khách chọn cọc bằng CCCD thay tiền (xem `choCocCccd`). */
+  /** Khách chọn cọc bằng CCCD (xem `tienCocKemCccd`). */
   cocCccd?: boolean;
+  /** Tiền cọc kèm CCCD khi `cocCccd` (0 hoặc 100k). Món lưu từ bản cũ thiếu -> 0. */
+  tienKemCccd?: number;
   /** Thiếu ở món lưu từ bản cũ -> đoán theo mã (PK… = phụ kiện). */
   category?: ProductCategory;
 }
@@ -47,19 +49,23 @@ export function tinhVaoUuDai(m: MonTrongTui): boolean {
 }
 
 /**
- * Mẫu nào được cọc bằng CCCD thay tiền — CHỖ DUY NHẤT giữ quy tắc này.
- * Chủ shop chốt 27/11/2026: áo dài có giá thuê 1 ngày ≤ 80k, và TOÀN BỘ pháp
- * phục. Đầm, váy, gấm, phụ kiện cọc tiền. Đổi quy tắc thì sửa luôn câu chữ ở
- * lib/faq.ts và lib/cam-nang.tsx (CachCoc, bài áo dài Tết).
+ * Mẫu nào được cọc bằng CCCD, và kèm bao nhiêu tiền — CHỖ DUY NHẤT giữ quy tắc
+ * này. Chủ shop chốt 30/11/2026, CHỈ áo dài và pháp phục, xét theo PHÍ CỌC:
+ *   - cọc 200k  -> cọc 200k tiền, HOẶC chỉ CCCD          (trả về 0)
+ *   - cọc 300k  -> cọc 300k tiền, HOẶC 100k + CCCD       (trả về 100000)
+ *   - cọc khác  -> chỉ cọc đúng phí cọc bằng tiền        (trả về null)
+ * Đầm, váy, gấm, phụ kiện luôn cọc tiền. Đổi quy tắc thì sửa luôn câu chữ ở
+ * lib/faq.ts và lib/cam-nang.tsx (CachCoc, bài áo dài Tết, bài pháp phục).
+ *
+ * @returns số tiền cọc KÈM CCCD, hoặc `null` nếu mẫu không được cọc CCCD.
  */
-export function choCocCccd(p: Pick<Product, 'category' | 'rentPrice1Day'>): boolean {
-  if (p.category === 'phap-phuc') return true;
-  return (
-    p.category === 'ao-dai' &&
-    p.rentPrice1Day != null &&
-    p.rentPrice1Day > 0 &&
-    p.rentPrice1Day <= 80000
-  );
+export function tienCocKemCccd(
+  p: Pick<Product, 'category' | 'depositPrice'>,
+): number | null {
+  if (p.category !== 'ao-dai' && p.category !== 'phap-phuc') return null;
+  if (p.depositPrice === 200000) return 0;
+  if (p.depositPrice === 300000) return 100000;
+  return null;
 }
 
 export function monTuSanPham(p: Product): MonTrongTui {
@@ -84,7 +90,10 @@ export function tamTinh(list: MonTrongTui[]) {
   const soMauTinh = list.filter(tinhVaoUuDai).length;
   const duGiam = soMauTinh >= SO_MAU_GIAM;
   const giam = duGiam ? Math.round((phiThue * PHAN_TRAM_GIAM) / 100 / 1000) * 1000 : 0;
-  const coc = list.reduce((a, m) => a + (!m.cocCccd && m.deposit > 0 ? m.deposit : 0), 0);
+  const coc = list.reduce(
+    (a, m) => a + (m.cocCccd ? (m.tienKemCccd ?? 0) : m.deposit > 0 ? m.deposit : 0),
+    0,
+  );
   // Giảm 10% trên TỔNG hoá đơn (cả phụ kiện) — chỉ điều kiện đủ mốc là đếm riêng trang phục.
   return { phiThue, giam, duGiam, coc, soMauTinh, conThieu: Math.max(0, SO_MAU_GIAM - soMauTinh) };
 }

@@ -17,8 +17,9 @@ export const faqItems: FaqItem[] = [
     question: 'Thuê đồ cần đặt cọc bao nhiêu?',
     answer:
       `Cọc tiền: mỗi mẫu một mức, ghi rõ trên trang chi tiết sản phẩm (mục "Phí cọc"). ` +
-      `Riêng pháp phục và áo dài có giá thuê 1 ngày từ 80.000₫ trở xuống có thể cọc bằng CCCD thay cho tiền ` +
-      `(trang chi tiết của những mẫu này ghi "không cần cọc tiền"). ` +
+      `Riêng áo dài và pháp phục: mẫu cọc 200.000₫ có thể để lại CCCD thay cho tiền; ` +
+      `mẫu cọc 300.000₫ có thể cọc 100.000₫ kèm CCCD; mẫu cọc trên 300.000₫ thì cọc đủ bằng tiền. ` +
+      `Đầm, váy, gấm và phụ kiện cọc bằng tiền. ` +
       `Tiền cọc hoặc CCCD được trả lại đầy đủ khi bạn trả đồ đúng hẹn và nguyên vẹn.`,
   },
   {

@@ -25,7 +25,7 @@ export function ChonNgayThue({ soNgay, className = '' }: { soNgay: 1 | 3; classN
   }, [soNgay, lech, ngay.nhan]);
 
   const o =
-    'mt-1 h-12 w-full min-w-0 rounded-xl bg-surface px-3 text-[15px] text-ink ring-1 ring-inset ring-hairline focus:outline-none focus:ring-2 focus:ring-accent';
+    'mt-1 h-12 w-full min-w-0 rounded-xl bg-surface px-3 text-[15px] font-normal text-ink ring-1 ring-inset ring-hairline focus:outline-none focus:ring-2 focus:ring-accent';
 
   return (
     <div className={`grid max-w-md grid-cols-2 gap-2.5 ${className}`}>
