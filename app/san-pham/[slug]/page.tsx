@@ -13,6 +13,7 @@ import {
 import { KhungPass } from '@/components/KhungPass';
 import { CATEGORY_LABELS } from '@/types/product';
 import { formatVnd } from '@/lib/format';
+import { deriveCategory } from '@/lib/brands';
 import { siteConfig, SITE_URL } from '@/lib/site-config';
 import { productJsonLd, breadcrumbJsonLd, absoluteUrl } from '@/lib/schema';
 import { JsonLd } from '@/components/JsonLd';
@@ -117,6 +118,13 @@ export default async function ProductPage({
     // nhận ~50 link 404 kiểu này, 27/11/2026). Mã không còn thì mới 404.
     const moi = await getProductByOldSlug(params.slug);
     if (moi && moi.slug !== params.slug) permanentRedirect(`/san-pham/${moi.slug}`);
+    // Mã không còn (mẫu đã xoá/bán): đưa khách về đúng danh mục thay vì trang
+    // 404 (chủ shop chọn, 03/12/2026). Chỉ áp cho link có dạng "...-<mã>"
+    // như t191, ad095; link lạ không có mã vẫn 404.
+    const ma = params.slug.slice(params.slug.lastIndexOf('-') + 1);
+    if (/^[a-z]+\d+$/i.test(ma)) {
+      permanentRedirect(`/?loai=${deriveCategory(ma, params.slug, null)}#san-pham`);
+    }
     notFound();
   }
 
