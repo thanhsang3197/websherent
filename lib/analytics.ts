@@ -1,4 +1,12 @@
 import { track } from '@vercel/analytics';
+import { guiGA, itemGA } from '@/lib/gtag';
+
+/*
+ * Mọi hàm dưới đây gửi CÙNG LÚC về Vercel (track) và Google Analytics 4
+ * (guiGA). GA4 không giới hạn thuộc tính nên có thể gửi nhiều hơn Vercel.
+ * Tên sự kiện GA viết không dấu (luật của GA) — bảng đối chiếu ở
+ * docs/google-analytics.md.
+ */
 
 /**
  * Sự kiện tuỳ chỉnh gửi về Vercel Web Analytics.
@@ -48,16 +56,19 @@ const KHONG_CO_MA = '—';
  */
 export function trackZaloClick(viTri: ViTri, maSp?: string | null) {
   track('Bấm Zalo', { vi_tri: viTri, ma_sp: maSp || KHONG_CO_MA });
+  guiGA('lien_he_zalo', { vi_tri: viTri, ma_sp: maSp, kenh: 'zalo' });
 }
 
 /** Khách bấm nút nhắn Messenger (Facebook) — kênh thứ hai cạnh Zalo. */
 export function trackMessengerClick(viTri: ViTri, maSp?: string | null) {
   track('Bấm Messenger', { vi_tri: viTri, ma_sp: maSp || KHONG_CO_MA });
+  guiGA('lien_he_messenger', { vi_tri: viTri, ma_sp: maSp, kenh: 'messenger' });
 }
 
 /** Khách bấm nút gọi. Tách riêng khỏi Zalo: hai kiểu khách rất khác nhau. */
 export function trackCallClick(viTri: ViTri) {
   track('Bấm gọi', { vi_tri: viTri });
+  guiGA('lien_he_goi', { vi_tri: viTri, kenh: 'dien_thoai' });
 }
 
 /**
@@ -70,6 +81,9 @@ export function trackCallClick(viTri: ViTri) {
  */
 export function trackEmptySearch(tuKhoa: string, loai: string) {
   track('Tìm không ra mẫu', { tu_khoa: tuKhoa.slice(0, 120), loai });
+  // `search` là sự kiện chuẩn của GA (báo cáo "Từ khoá tìm trên site").
+  guiGA('search', { search_term: tuKhoa.slice(0, 100), loai, co_ket_qua: 'khong' });
+  guiGA('tim_khong_ra', { search_term: tuKhoa.slice(0, 100), loai });
 }
 
 /**
@@ -78,6 +92,7 @@ export function trackEmptySearch(tuKhoa: string, loai: string) {
  */
 export function trackFilterUse(truong: string, giaTri: string) {
   track('Dùng bộ lọc', { truong, gia_tri: giaTri });
+  guiGA('dung_bo_loc', { truong, gia_tri: giaTri });
 }
 
 /* ─── Bổ sung 09/10/2026 — bốn câu hỏi app nội bộ đọc về màn Phân tích ─────
@@ -95,6 +110,7 @@ export type ViTriUuDai = 'thanh' | 'khoi';
  */
 export function trackUuDaiClick(viTri: ViTriUuDai, tieuDe: string) {
   track('Bấm ưu đãi', { vi_tri: viTri, ten: tieuDe.slice(0, 80) });
+  guiGA('select_promotion', { promotion_name: tieuDe.slice(0, 100), creative_slot: viTri });
 }
 
 /**
@@ -103,6 +119,7 @@ export function trackUuDaiClick(viTri: ViTriUuDai, tieuDe: string) {
  */
 export function trackVideoOpen(maSp: string, nenTang: string) {
   track('Xem video', { ma_sp: maSp, nen_tang: nenTang });
+  guiGA('xem_video', { ma_sp: maSp, nen_tang: nenTang });
 }
 
 /** Album bấm từ khối trang chủ hay từ trang /album. */
@@ -110,6 +127,7 @@ export type ViTriAlbum = 'trang-chu' | 'trang-album';
 
 export function trackAlbumOpen(tenAlbum: string, viTri: ViTriAlbum) {
   track('Mở album', { album: tenAlbum.slice(0, 80), vi_tri: viTri });
+  guiGA('mo_album', { album: tenAlbum.slice(0, 100), vi_tri: viTri });
 }
 
 /** Kênh mạng xã hội — tiệm có HAI Instagram nên phải tách tên. */
@@ -117,6 +135,7 @@ export type KenhMxh = 'Instagram váy' | 'Instagram áo dài' | 'Facebook' | 'Ti
 
 export function trackSocialClick(kenh: KenhMxh, viTri: ViTri) {
   track('Bấm mạng xã hội', { kenh, vi_tri: viTri });
+  guiGA('bam_mang_xa_hoi', { kenh, vi_tri: viTri });
 }
 
 /**
@@ -129,6 +148,7 @@ export function trackSocialClick(kenh: KenhMxh, viTri: ViTri) {
  */
 export function trackPhoneCopy(trang: string) {
   track('Chép SĐT', { trang });
+  guiGA('chep_sdt', { trang });
 }
 
 /**
@@ -138,6 +158,10 @@ export function trackPhoneCopy(trang: string) {
  */
 export function trackSaleOpen(maSp: string, ten: string) {
   track('Bấm mẫu thanh lý', { ma_sp: maSp, ten: ten.slice(0, 80) });
+  guiGA('select_item', {
+    item_list_name: 'Thanh lý',
+    items: [itemGA({ item_id: maSp, item_name: ten.slice(0, 100), item_list_name: 'Thanh lý' })],
+  });
 }
 
 /**
@@ -149,6 +173,7 @@ export function trackSaleOpen(maSp: string, ten: string) {
  */
 export function trackTraHang(ketQua: string) {
   track('Tra hạng', { ket_qua: ketQua });
+  guiGA('tra_hang', { ket_qua: ketQua });
 }
 
 /**

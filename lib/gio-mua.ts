@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import type { GioMua, MonMua } from '@/lib/gio-mua-mon';
+import { guiGA, itemGA } from '@/lib/gtag';
 
 /**
  * Kho "Giỏ mua thanh lý" trên máy khách (localStorage) — cùng cách làm với
@@ -65,6 +66,12 @@ export function coTrongGio(id: string): boolean {
 export function themVaoGio(mon: MonMua) {
   const g = doc();
   if (g.mon.some((m) => m.id === mon.id)) return;
+  // GA4: giỏ mua thanh lý = giỏ hàng theo chuẩn GA.
+  guiGA('add_to_cart', {
+    currency: 'VND',
+    value: mon.giaPass,
+    items: [itemGA({ item_id: mon.id, item_name: mon.name, item_variant: mon.size, item_list_name: 'Thanh lý', price: mon.giaPass })],
+  });
   // Mẫu đang là quà mà khách mua luôn -> bỏ khỏi ô quà.
   ghi({ mon: [...g.mon, mon], qua: g.qua?.id === mon.id ? null : g.qua });
 }

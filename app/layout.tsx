@@ -13,6 +13,7 @@ import { Footer } from '@/components/Footer';
 import { ThanhDuoi } from '@/components/ThanhDuoi';
 import { LienHeSheet } from '@/components/LienHeSheet';
 import { ThongBao } from '@/components/ThongBao';
+import { GoogleAnalytics } from '@/components/GoogleAnalytics';
 
 // Tiêu đề + logo: Playfair Display. Nội dung: Be Vietnam Pro (đủ dấu tiếng Việt).
 const serif = Playfair_Display({
@@ -144,6 +145,7 @@ export default async function RootLayout({
         <LienHeSheet />
         <ThongBao />
         <Analytics />
+        <GoogleAnalytics />
         <TheoDoiChepSo />
       </body>
     </html>

@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react';
 import type { MonTrongTui } from '@/lib/tui-do-mon';
+import { guiGA, itemGA } from '@/lib/gtag';
 
 /** Kho "Túi đồ muốn thuê" trên máy khách (localStorage). Kiểu + tính tiền: lib/tui-do-mon.ts. */
 export { SO_MAU_GIAM, PHAN_TRAM_GIAM, tamTinh, type MonTrongTui } from '@/lib/tui-do-mon';
@@ -58,6 +59,12 @@ export function themVaoTui(mon: MonTrongTui) {
   const list = doc();
   if (list.some((m) => m.id === mon.id)) return;
   ghi([...list, mon]);
+  // GA4: "Túi đồ muốn thuê" = danh sách yêu thích theo chuẩn GA.
+  guiGA('add_to_wishlist', {
+    currency: 'VND',
+    value: mon.price,
+    items: [itemGA({ item_id: mon.id, item_name: mon.name, item_brand: mon.brand, item_variant: mon.size, price: mon.price })],
+  });
 }
 
 export function boKhoiTui(id: string) {

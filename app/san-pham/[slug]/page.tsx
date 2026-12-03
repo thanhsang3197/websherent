@@ -27,6 +27,7 @@ import { ProductCarousel } from '@/components/ProductCarousel';
 import { FeedbackGallery } from '@/components/FeedbackGallery';
 import { GoiYPhuKien, coGoiYPhuKien } from '@/components/GoiYPhuKien';
 import { resolveProductVideo } from '@/lib/video';
+import { TheoDoiXemMau } from '@/components/TheoDoiXemMau';
 
 // ─── Vì sao 604.800 giây (7 ngày) chứ không phải 6 giờ ────────────────────
 // Đây CHỈ LÀ LƯỚI AN TOÀN, không phải cách chính để website cập nhật. Đường
@@ -158,6 +159,14 @@ export default async function ProductPage({
 
   return (
     <article className="container-content pb-4 sm:py-10">
+      <TheoDoiXemMau
+        id={product.id}
+        ten={product.name}
+        brand={product.brand}
+        loai={categoryLabel}
+        gia={product.rentPrice}
+        dangPass={Boolean(product.sale)}
+      />
       <JsonLd data={productJsonLd(product, productUrl)} id="ld-product" />
       <JsonLd data={breadcrumb} id="ld-breadcrumb-product" />
 
