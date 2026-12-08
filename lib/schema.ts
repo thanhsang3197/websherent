@@ -50,6 +50,12 @@ export function localBusinessJsonLd(): Json {
         opens: openingHours.opens,
         closes: openingHours.closes,
       },
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: openingHours.cuoiTuan.days,
+        opens: openingHours.cuoiTuan.opens,
+        closes: openingHours.cuoiTuan.closes,
+      },
     ],
     sameAs: [
       siteConfig.zaloUrl,

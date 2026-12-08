@@ -81,7 +81,7 @@ export const siteConfig = {
   instagramUrl: 'https://www.instagram.com/sherent.thuevaythietke/',
   /** Instagram thứ hai — tiệm tách riêng mảng áo dài. */
   instagramUrl2: 'https://www.instagram.com/sherent.thueaodai/',
-  tiktokUrl: 'https://www.tiktok.com/@sherent.chothuevay',
+  tiktokUrl: 'https://www.tiktok.com/@sherentthuedo',
 
   /** Địa chỉ tiệm. */
   address: {
@@ -106,8 +106,8 @@ export const siteConfig = {
   /** Giờ mở cửa đón khách thử đồ trực tiếp tại cửa hàng. */
   openingHours: {
     /** Hiển thị cho khách. */
-    text: '15:00 – 20:30 (Thứ 2 – Chủ nhật)',
-    /** Cho JSON-LD LocalBusiness. */
+    text: '15:00 – 20:30 (Thứ 2 – Thứ 6), 9:30 – 20:30 (Thứ 7 – Chủ nhật)',
+    /** Ngày thường (thứ 2 – thứ 6); cũng dùng cho JSON-LD LocalBusiness. */
     opens: '15:00',
     closes: '20:30',
     days: [
@@ -116,9 +116,15 @@ export const siteConfig = {
       'Wednesday',
       'Thursday',
       'Friday',
-      'Saturday',
-      'Sunday',
     ],
+    /** Thứ 7, Chủ nhật mở sớm hơn. Giờ viết đủ 2 số cho JSON-LD. */
+    cuoiTuan: {
+      opens: '09:30',
+      closes: '20:30',
+      days: ['Saturday', 'Sunday'],
+    },
+    /** Hai dòng cho chân trang, trang chủ. */
+    dong: ['T2 – T6: 15:00 – 20:30', 'T7, CN: 9:30 – 20:30'],
   },
 
   /** Khoảng giá cho schema LocalBusiness. */

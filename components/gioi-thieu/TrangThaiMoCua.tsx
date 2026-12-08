@@ -16,26 +16,39 @@ function khoang(n: number): string {
   return m === 0 ? `${h} giờ` : `${h} giờ ${m} phút`;
 }
 
-/** Phút trong ngày theo giờ Việt Nam, dù máy khách đặt múi giờ nào. */
-function bayGioVN(): number {
+/** Thứ trong tuần (0 = Chủ nhật) và phút trong ngày theo giờ Việt Nam, dù máy khách đặt múi giờ nào. */
+function bayGioVN(): { thu: number; now: number } {
   const parts = new Intl.DateTimeFormat('en-GB', {
     timeZone: 'Asia/Ho_Chi_Minh',
+    weekday: 'short',
     hour: '2-digit',
     minute: '2-digit',
     hourCycle: 'h23',
   }).formatToParts(new Date());
-  const lay = (t: string) => Number(parts.find((p) => p.type === t)?.value ?? 0);
-  return lay('hour') * 60 + lay('minute');
+  const lay = (t: string) => parts.find((p) => p.type === t)?.value ?? '0';
+  return {
+    thu: ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].indexOf(lay('weekday')),
+    now: Number(lay('hour')) * 60 + Number(lay('minute')),
+  };
 }
 
+/** Khung giờ của một thứ: cuối tuần mở sớm hơn ngày thường. */
+function khungGio(thu: number) {
+  const { opens, closes, cuoiTuan } = siteConfig.openingHours;
+  return thu === 0 || thu === 6 ? cuoiTuan : { opens, closes };
+}
+
+/** "09:30" → "9:30" khi hiện cho khách. */
+const gon = (hhmm: string) => hhmm.replace(/^0/, '');
+
 function cauTrangThai(): string {
-  const { opens, closes } = siteConfig.openingHours;
+  const { thu, now } = bayGioVN();
+  const { opens, closes } = khungGio(thu);
   const mo = phut(opens);
   const dong = phut(closes);
-  const now = bayGioVN();
-  if (now < mo) return `Hôm nay mở cửa lúc ${opens}, còn ${khoang(mo - now)}`;
+  if (now < mo) return `Hôm nay mở cửa lúc ${gon(opens)}, còn ${khoang(mo - now)}`;
   if (now < dong) return `Đang mở cửa, đóng lúc ${closes} (còn ${khoang(dong - now)})`;
-  return `Đã đóng cửa, mở lại ${opens} ngày mai`;
+  return `Đã đóng cửa, mở lại ${gon(khungGio((thu + 1) % 7).opens)} ngày mai`;
 }
 
 /**
@@ -54,7 +67,7 @@ export function TrangThaiMoCua({ className = '' }: { className?: string }) {
 
   return (
     <span className={className} aria-live="polite">
-      {cau ?? `Mở cửa ${siteConfig.openingHours.opens} – ${siteConfig.openingHours.closes} hằng ngày`}
+      {cau ?? `Mở cửa ${siteConfig.openingHours.text}`}
     </span>
   );
 }

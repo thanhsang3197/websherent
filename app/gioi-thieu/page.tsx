@@ -48,7 +48,7 @@ const PHIEU: { nhom: string; dong: { viec: string; khi: string }[] }[] = [
   {
     nhom: 'Nhận đồ',
     dong: [
-      { viec: 'Ghé tiệm thử và nhận', khi: `${siteConfig.openingHours.opens} – ${siteConfig.openingHours.closes}` },
+      { viec: 'Ghé tiệm thử và nhận', khi: siteConfig.openingHours.dong.join(' · ') },
       { viec: 'Hoặc nhận đồ gửi tận nơi', khi: 'toàn quốc' },
       { viec: 'Thanh toán', khi: 'tiền mặt, chuyển khoản' },
     ],
@@ -212,7 +212,7 @@ export default async function GioiThieuPage() {
               {siteConfig.openingHours.opens}–{siteConfig.openingHours.closes}
             </p>
             <div data-reveal className="mt-6 max-w-[46ch] space-y-1 text-[17px] leading-relaxed text-ink">
-              <p>Mở cả tuần, từ thứ Hai đến Chủ nhật.</p>
+              <p>Thứ Hai đến thứ Sáu. Thứ Bảy và Chủ nhật tiệm mở sớm hơn, 9:30 – 20:30.</p>
               <p className="font-medium">
                 <TrangThaiMoCua />
               </p>
@@ -333,7 +333,7 @@ export default async function GioiThieuPage() {
                 Gọi {siteConfig.phone.display}
               </TrackedContactLink>
               <p className="mt-3 text-[15px] text-surface/80">
-                Trong giờ mở cửa, {siteConfig.openingHours.opens} – {siteConfig.openingHours.closes}.
+                Trong giờ mở cửa: {siteConfig.openingHours.text}.
               </p>
             </div>
           </div>

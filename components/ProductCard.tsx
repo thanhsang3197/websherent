@@ -25,12 +25,12 @@ export function ProductCard({
   const rent = listRentPrice(product);
   const kemCccd = product.depositPrice > 0 ? tienCocKemCccd(product) : null;
   return (
-    <div className="relative group">
+    <div className="the-sp group relative">
       <Link
         href={`/san-pham/${product.slug}`}
         className="block focus:outline-none"
       >
-        <div className="arch relative aspect-[3/4] overflow-hidden bg-tint shadow-md ring-1 ring-white/70 transition-all duration-300 group-hover:shadow-glass-hover group-hover:ring-accent/50 group-focus-visible:ring-2 group-focus-visible:ring-accent">
+        <div className="the-sp-anh arch relative aspect-[3/4] overflow-hidden bg-tint shadow-md ring-1 ring-white/70 transition-all duration-300 group-hover:shadow-glass-hover group-hover:ring-accent/50 group-focus-visible:ring-2 group-focus-visible:ring-accent">
           {product.image ? (
             <AnhHienDan
               src={product.image}
@@ -55,21 +55,22 @@ export function ProductCard({
               02/10/2026 — bấm thẻ là vào thẳng trang chi tiết. */}
         </div>
 
-        <div className="mt-3">
+        <div className="the-sp-chu mt-3">
           {/* Tên tối đa 2 dòng ở mọi màn hình (13/11/2026): trước đây điện
               thoại chỉ 1 dòng nên tên áo dài kiểu "AD25 Tịch Nhiên Hồng Ruốc"
               bị cắt mất màu — đúng phần khách cần đọc. Từ sm trở lên giữ min-h
               để các thẻ thẳng hàng. */}
-          <h3 className="line-clamp-2 font-serif text-base leading-snug text-ink transition-colors group-hover:text-accent-dark min-h-[2.75rem] sm:min-h-[3.1rem] sm:text-lg">
+          <h3 className="the-sp-ten line-clamp-2 font-serif text-base leading-snug text-ink transition-colors group-hover:text-accent-dark min-h-[2.75rem] sm:min-h-[3.1rem] sm:text-lg">
             {product.name}
           </h3>
-          {/* Chiều cao cố định: mẫu không có hãng/size thì dòng này rỗng và
-              bị co về 0, làm dòng giá của thẻ đó lệch so với thẻ bên cạnh. */}
+          {/* Mẫu không có hãng/size thì dòng này rỗng nhưng vẫn giữ chiều
+              cao: chừa 1 dòng cho dễ nhìn và giá các thẻ thẳng hàng. */}
           <p className="mt-0.5 line-clamp-1 h-4 text-xs leading-4 text-muted">
             {[product.brand, product.sizes.length ? product.sizes.join('/') : null]
               .filter(Boolean)
-              .join(' · ') || ' '}
+              .join(' · ')}
           </p>
+          <div>
           {/*
             Ba dòng giá LUÔN cùng cỡ chữ với nhau: nhãn nhạt, SỐ in đậm — khách
             lướt lưới là bắt được ngay con số, không phải đọc cả câu.
@@ -141,6 +142,7 @@ export function ProductCard({
               </span>
             </p>
           )}
+          </div>
         </div>
       </Link>
 

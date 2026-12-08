@@ -62,7 +62,9 @@ export function Hero({
           </div>
 
           <ul className="mt-4 hidden flex-wrap gap-x-4 gap-y-1 text-sm text-muted sm:flex">
-            <li>Mở {siteConfig.phone2.hours} mỗi ngày</li>
+            {siteConfig.openingHours.dong.map((d) => (
+              <li key={d}>{d}</li>
+            ))}
             <li>
               {siteConfig.address.district}, {siteConfig.address.city}
             </li>

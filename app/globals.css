@@ -682,3 +682,37 @@ html {
     transform: none;
   }
 }
+
+/*
+ * Lưới sản phẩm: ảnh, tên, hãng/size, giá của các thẻ CÙNG HÀNG thẳng nhau
+ * (subgrid). Dòng hãng/size luôn chừa 1 dòng cho dễ nhìn; tên chỉ chừa dòng
+ * thứ hai khi trong hàng có tên dài. Máy cũ không có subgrid giữ chiều cao cố định.
+ */
+@supports (grid-template-rows: subgrid) {
+  .luoi-sp {
+    row-gap: 0;
+  }
+  .luoi-sp > li {
+    padding-bottom: 2rem;
+  }
+  .luoi-sp > li,
+  .luoi-sp .the-sp,
+  .luoi-sp .the-sp > a {
+    display: grid;
+    grid-row: span 4;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: subgrid;
+  }
+  .luoi-sp .the-sp-anh {
+    align-self: start;
+    justify-self: stretch;
+  }
+  .luoi-sp .the-sp-chu {
+    display: contents;
+  }
+  .luoi-sp .the-sp-ten {
+    align-self: start;
+    margin-top: 0.75rem;
+    min-height: 0;
+  }
+}

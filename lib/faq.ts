@@ -39,7 +39,7 @@ export const faqItems: FaqItem[] = [
     question: 'Có thể đến thử đồ trực tiếp tại cửa hàng không?',
     answer:
       `Có. Bạn ghé trực tiếp tại ${siteConfig.address.full} trong giờ mở cửa ` +
-      `(${siteConfig.openingHours.opens} – ${siteConfig.openingHours.closes}, cả tuần) để thử đồ trước khi quyết định.`,
+      `— ${siteConfig.openingHours.text} — để thử đồ trước khi quyết định.`,
   },
   {
     question: 'Ở xa có thuê được không? Có giao hàng không?',

@@ -195,7 +195,13 @@ export function Footer() {
           <ul className="mt-3 space-y-2.5">
             <li className="flex gap-2.5">
               <ClockIcon />
-              <span className="lg:whitespace-nowrap">{siteConfig.openingHours.text}</span>
+              <span>
+                {siteConfig.openingHours.dong.map((d) => (
+                  <span key={d} className="block lg:whitespace-nowrap">
+                    {d}
+                  </span>
+                ))}
+              </span>
             </li>
             <li className="flex gap-2.5">
               <MapIcon />

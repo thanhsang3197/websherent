@@ -193,7 +193,7 @@ export default async function FaqPage() {
               <div>
                 <dt className="text-[15px] text-ink/70">Giờ mở cửa</dt>
                 <dd>
-                  {siteConfig.openingHours.opens} – {siteConfig.openingHours.closes}, cả tuần.{' '}
+                  {siteConfig.openingHours.text}.{' '}
                   <TrangThaiMoCua className="block font-medium" />
                 </dd>
               </div>
@@ -326,7 +326,7 @@ export default async function FaqPage() {
             , chọn mẫu ưng ý rồi nhắn tiệm giữ ngày.
           </p>
           <p className="mt-8 text-base text-surface/85">
-            {siteConfig.address.full} · {siteConfig.openingHours.opens} – {siteConfig.openingHours.closes} hằng ngày
+            {siteConfig.address.full} · {siteConfig.openingHours.text}
           </p>
         </div>
       </section>
