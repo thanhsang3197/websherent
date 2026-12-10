@@ -8,6 +8,7 @@ import { listRentPrice } from '@/lib/format';
 import { fitSize } from '@/lib/brands';
 import { nhomPhuKien } from '@/lib/mapping';
 import { trackEmptySearch, trackFilterUse } from '@/lib/analytics';
+import { norm, taoBoKhop } from '@/lib/tim-mau';
 import { ProductGrid } from '@/components/ProductGrid';
 import { ThanhLocBam } from '@/components/ThanhLocBam';
 import {
@@ -68,50 +69,6 @@ const TEN_GIA_TRI: Record<string, string> = {
   'moi-ve': 'Mới về',
 };
 
-/** Bỏ dấu để tìm kiếm không phân biệt dấu ("ao dai" khớp "Áo dài"). */
-function norm(s: string): string {
-  return s
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/đ/g, 'd')
-    .replace(/Đ/g, 'D')
-    .toLowerCase();
-}
-
-/**
- * Phụ kiện đặt tên theo MÃ ("T1", "D30", "Q05"…) chứ không theo tên món, nên
- * khách gõ "túi" không khớp chữ nào. Bảng này nối từ khoá khách hay gõ (đã bỏ
- * dấu) với chữ cái đầu mã — chủ shop chốt 15/10/2026:
- *   T = túi · D = dây chuyền / vòng cổ · C = cài tóc · Q = quạt
- *   K = kính / kẹp (một mã dùng chung nhiều món)
- * Kẹp, choàng, trâm, guốc vốn có chữ trong tên nên vẫn tìm thấy theo tên như cũ.
- * Choàng KHÔNG nối với mã K: K01–K05 là kính, gõ "choàng" chỉ khớp theo tên
- * (chủ shop 16/10/2026).
- *
- * `cum`: cụm nhiều chữ, khớp khi nằm trong từ khoá. `tu`: một chữ, khớp khi
- * khách gõ đúng chữ đó hoặc gõ dở từ 3 ký tự ("qua" -> "quat").
- */
-const MA_PHU_KIEN: { ma: string; cum: string[]; tu: string[] }[] = [
-  { ma: 'T', cum: ['tui xach'], tu: ['tui', 'bop', 'vi', 'clutch'] },
-  { ma: 'D', cum: ['day chuyen', 'vong co'], tu: ['chuyen'] },
-  { ma: 'C', cum: ['cai toc'], tu: ['cai'] },
-  { ma: 'Q', cum: [], tu: ['quat'] },
-  { ma: 'K', cum: [], tu: ['kinh', 'kep'] },
-];
-
-/**
- * Chữ (đã norm) để từ khoá khớp CẢ DANH MỤC: gõ "áo dài" ra mọi mẫu áo dài,
- * không chỉ vài mẫu có chữ "áo dài" trong tên (chủ shop yêu cầu 15/10/2026).
- * Chỉ dùng khi từ khoá từ 3 ký tự, để gõ "a", "da" không kéo cả danh mục ra.
- */
-const CHU_DANH_MUC: Record<ProductCategory, string> = {
-  'ao-dai': 'ao dai',
-  'dam-vay': 'dam vay',
-  'phap-phuc': 'phap phuc',
-  gam: 'gam',
-  'phu-kien': 'phu kien',
-};
-
 /**
  * Khách gõ "thanh lý" / "thanh li" / "pass" (chủ shop 15/10/2026: từ khoá này
  * nằm trong danh sách "tìm không ra mẫu"). Đồ thanh lý không có chữ đó trong
@@ -121,16 +78,6 @@ const CHU_DANH_MUC: Record<ProductCategory, string> = {
 const TU_THANH_LY = ['thanh li', 'thanh ly', 'pass', 'ban lai', 'do cu'];
 function laTuThanhLy(query: string): boolean {
   return TU_THANH_LY.some((t) => query === t || query.startsWith(`${t} `));
-}
-
-/** Các chữ đầu mã phụ kiện ứng với từ khoá (đã norm), vd "tui xach" -> ["T"]. */
-function maTheoTuKhoa(query: string): string[] {
-  const chu = query.split(/\s+/).filter(Boolean);
-  return MA_PHU_KIEN.filter(
-    (g) =>
-      g.cum.some((c) => query.includes(c)) ||
-      chu.some((w) => g.tu.some((t) => t === w || (w.length >= 3 && t.startsWith(w)))),
-  ).map((g) => g.ma);
 }
 
 function sortSizes(sizes: string[]): string[] {
@@ -242,11 +189,7 @@ export function ProductExplorer({
   const filtered = useMemo(() => {
     const query = norm(filters.q.trim());
     const bucket = PRICE_BUCKETS.find((b) => b.id === filters.price);
-    // "T" -> khớp tên "T1", "T 45"; không khớp tên có chữ như "Trâm 01".
-    const maRe = query
-      ? maTheoTuKhoa(query).map((ma) => new RegExp(`^${ma}\\s*\\d`, 'i'))
-      : [];
-    const thanhLy = laTuThanhLy(query);
+    const khop = query ? taoBoKhop(query, laTuThanhLy(query)) : null;
     const list = products.filter((p) => {
       if (filters.category === 'moi-ve') {
         if (!thuTuMoiVe.has(p.id)) return false;
@@ -260,14 +203,7 @@ export function ProductExplorer({
         return false;
       }
       if (bucket && !bucket.test(listRentPrice(p).price)) return false;
-      if (query) {
-        const danhMuc = query.length >= 3 ? ` ${CHU_DANH_MUC[p.category]}` : '';
-        const hay = norm(`${p.name} ${p.brand ?? ''}`) + danhMuc;
-        const khopMa =
-          p.category === 'phu-kien' && maRe.some((re) => re.test(p.name.trim()));
-        const khopPass = thanhLy && p.sale != null;
-        if (!hay.includes(query) && !khopMa && !khopPass) return false;
-      }
+      if (khop && !khop(p)) return false;
       return true;
     });
 
@@ -372,6 +308,24 @@ export function ProductExplorer({
   }, []);
 
   /*
+    Mục đang chọn không có mẫu khớp mà mục khác có (chủ shop 11/12/2026): khách
+    đứng ở Đầm váy gõ "túi" ra trống trơn và tưởng tiệm không có túi. Đếm mẫu
+    khớp ở MỌI mục (bỏ các bộ lọc khác) để mời khách xem.
+  */
+  const khopMucKhac = useMemo(() => {
+    const query = norm(filters.q.trim());
+    if (!query || filtered.length > 0) return 0;
+    const khongLoc =
+      filters.category === 'all' &&
+      filters.brand === 'all' &&
+      filters.size === 'all' &&
+      filters.price === 'all';
+    if (khongLoc) return 0;
+    const khop = taoBoKhop(query, laTuThanhLy(query));
+    return products.filter((p) => khop(p)).length;
+  }, [filters, filtered.length, products]);
+
+  /*
     Khách gõ tìm mà không ra mẫu nào -> ghi lại từ khoá.
 
     Đây là danh sách "thứ khách hỏi mà tiệm chưa có", dùng cho khâu nhập hàng,
@@ -384,7 +338,8 @@ export function ProductExplorer({
   const daGhiTimKhongRa = useRef(new Set<string>());
   useEffect(() => {
     const tuKhoa = filters.q.trim();
-    if (tuKhoa.length < 2 || filtered.length > 0) return;
+    // Mục khác có mẫu khớp thì không phải "tiệm chưa có" — không ghi.
+    if (tuKhoa.length < 2 || filtered.length > 0 || khopMucKhac > 0) return;
 
     const khoa = `${norm(tuKhoa)}|${filters.category}`;
     if (daGhiTimKhongRa.current.has(khoa)) return;
@@ -399,7 +354,7 @@ export function ProductExplorer({
       );
     }, 1200);
     return () => clearTimeout(id);
-  }, [filters.q, filters.category, filtered.length]);
+  }, [filters.q, filters.category, filtered.length, khopMucKhac]);
 
   const onReset = useCallback(() => setFilters(DEFAULT_FILTERS), []);
 
@@ -450,6 +405,23 @@ export function ProductExplorer({
           </span>
           <span className="shrink-0 font-semibold">Xem trang Thanh lý →</span>
         </Link>
+      )}
+      {khopMucKhac > 0 && (
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-accent/30 bg-accent/10 px-4 py-3 text-sm text-accent-dark">
+          <span>
+            Mục đang lọc không có “{filters.q.trim()}” — có{' '}
+            <span className="font-semibold">{khopMucKhac} mẫu</span> khớp ở mục khác.
+          </span>
+          <button
+            type="button"
+            className="shrink-0 font-semibold underline-offset-2 hover:underline"
+            onClick={() =>
+              setFilters((prev) => ({ ...prev, category: 'all', brand: 'all', size: 'all', price: 'all' }))
+            }
+          >
+            Xem {khopMucKhac} mẫu →
+          </button>
+        </div>
       )}
       <div ref={luoiRef} className="mt-8">
         <ProductGrid
