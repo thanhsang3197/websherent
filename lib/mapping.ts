@@ -185,7 +185,36 @@ export function cleanSizeFromName(name: string): string {
  * liệu thật: không nhóm nào vượt quá 3 size/mẫu).
  */
 export function groupingKey(p: Product): string {
-  return `name::${slugify(cleanSizeFromName(p.name))}::${slugify(p.brand ?? '')}`;
+  return `name::${slugify(tenGocMau(p.name))}::${slugify(p.brand ?? '')}`;
+}
+
+/**
+ * Mẫu shop có NHIỀU CÁI Y HỆT nhau, app tạo mỗi cái một mã ("Choàng tà dài
+ * 01"..."07"), web chỉ cần hiện một thẻ (chủ shop 11/12/2026). Thêm tiền tố
+ * vào đây khi có mẫu khác cùng tình huống. Chỉ tiền tố có trong danh sách mới
+ * bị bỏ số cuối — "Vòng hoa 01" và "Vòng hoa 02" là hai mẫu khác nhau, KHÔNG
+ * được gộp.
+ */
+const MAU_NHIEU_CAI_GIONG_NHAU = [
+  'choàng tà dài',
+  'choàng khoác đen',
+  'choàng ngang trắng',
+  'choàng tà ngắn be',
+];
+
+function laMauNhieuCaiGiongNhau(name: string): boolean {
+  const ten = name.trim().toLowerCase();
+  return MAU_NHIEU_CAI_GIONG_NHAU.some((tienTo) =>
+    new RegExp(`^${tienTo}\\s*\\d+$`).test(ten),
+  );
+}
+
+/** Tên chung của mẫu: bỏ size, và bỏ số cuối nếu là mẫu nhiều cái giống nhau. */
+function tenGocMau(name: string): string {
+  const khongSize = cleanSizeFromName(name);
+  return laMauNhieuCaiGiongNhau(khongSize)
+    ? khongSize.replace(/\s*\d+$/, '').trim()
+    : khongSize;
 }
 
 /** Gộp các dòng cùng một mẫu (chỉ khác size) thành 1 sản phẩm với `sizes` hợp nhất. */
@@ -223,7 +252,7 @@ export function groupProducts(products: Product[]): Product[] {
 
     return {
       ...rep,
-      name: cleanSizeFromName(rep.name),
+      name: tenGocMau(rep.name),
       sizes,
       images,
       // Đại diện `rep` là dòng size nhỏ nhất — không nhất thiết là dòng đang
