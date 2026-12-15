@@ -183,9 +183,18 @@ export function cleanSizeFromName(name: string): string {
  * khớp, ví dụ "Elory Dress" size S (T013) và L (T015) bị tách thành 2 sản
  * phẩm. Gộp theo tên+brand đáng tin hơn cho catalogue này (đã đối chiếu dữ
  * liệu thật: không nhóm nào vượt quá 3 size/mẫu).
+ *
+ * KHÁC GIÁ THÌ KHÔNG GỘP (chủ shop 16/12/2026). Thẻ gộp chỉ mang MỘT bộ giá
+ * (của size đại diện), nên hai size khác giá mà gộp lại là một size hiện sai
+ * giá — gặp thật ở "Acelia Dress" S 280.000đ / L 350.000đ, thẻ hiện 280.000đ
+ * cho cả L, còn giá 1 ngày lại nhặt từ L (đắt hơn giá 3 ngày). Nên giá 3 ngày
+ * và giá 1 ngày đều nằm trong khoá: size khác giá tách thành thẻ riêng, mỗi
+ * thẻ đúng giá của mình. `null` (chưa nhập giá 1 ngày) cũng tính là một mức,
+ * không gộp lẫn với size đã nhập — để thiếu số thì lộ ra, không giấu đi.
  */
 export function groupingKey(p: Product): string {
-  return `name::${slugify(tenGocMau(p.name))}::${slugify(p.brand ?? '')}`;
+  const gia = `${p.rentPrice}/${p.rentPrice1Day ?? 'x'}`;
+  return `name::${slugify(tenGocMau(p.name))}::${slugify(p.brand ?? '')}::${gia}`;
 }
 
 /**
