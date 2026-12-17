@@ -74,6 +74,9 @@ interface SanPhamApi {
    */
   video?: string | null;
 
+  /** Clip mp4 tự chạy trên thẻ. Optional vì API trước migration chưa có. */
+  clip?: string | null;
+
   // --- Thanh lý (pass mẫu) --- 3 trường dưới đây LÀ TUỲ CHỌN.
   // API cũ chưa có chúng; khi đó `sale` = null và trang /thanh-ly trống, chứ
   // website KHÔNG hỏng. Spec để bên app trả về: docs/ket-noi-webapp.md §5.
@@ -106,7 +109,7 @@ interface SanPhamApi {
   hot?: boolean | null;
 
   /**
-   * Nhãn NEW: app tính (ngày nhập trong 30 ngày) + chọn tay. null/không có =
+   * Nhãn NEW: app tính (ngày nhập trong 14 ngày) + chọn tay. null/không có =
    * API trước migration 20261015090000 -> lùi về `moi_ve_thu_tu`.
    */
   moi?: boolean | null;
@@ -216,7 +219,8 @@ function mapSanPham(item: SanPhamApi): Product {
     images: images.length > 0 ? images : mainImage ? [mainImage] : [],
     sale: mapSale(item),
     video: (item.video ?? '').trim() || null,
-    // NEW do app quyết (ngày nhập 30 ngày / chọn tay). API cũ chưa có `moi`
+    clip: (item.clip ?? '').trim() || null,
+    // NEW do app quyết (ngày nhập 14 ngày / chọn tay). API cũ chưa có `moi`
     // thì tạm lấy khu "Mới về" — `typeof` vì thứ tự 0 vẫn là nằm trong khối.
     isNew:
       typeof item.moi === 'boolean'

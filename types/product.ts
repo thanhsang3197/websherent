@@ -86,8 +86,10 @@ export interface Product {
    * Optional vì Google Sheets và mock-data không có trường này.
    */
   video?: string | null;
+  /** Clip mp4 (Vercel Blob) tự chạy trên thẻ mẫu. */
+  clip?: string | null;
   /**
-   * Nhãn NEW: app tính sẵn (ngày nhập trong 30 ngày, hoặc nhân viên chọn
+   * Nhãn NEW: app tính sẵn (ngày nhập trong 14 ngày, hoặc nhân viên chọn
    * tay). Optional vì Google Sheets và mock-data không có.
    */
   isNew?: boolean;

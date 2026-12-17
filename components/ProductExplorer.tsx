@@ -9,6 +9,7 @@ import { fitSize } from '@/lib/brands';
 import { nhomPhuKien } from '@/lib/mapping';
 import { trackEmptySearch, trackFilterUse } from '@/lib/analytics';
 import { norm, taoBoKhop } from '@/lib/tim-mau';
+import { ngayVietNam, xoayVongTheoNgay } from '@/lib/xoay-vong';
 import { ProductGrid } from '@/components/ProductGrid';
 import { ThanhLocBam } from '@/components/ThanhLocBam';
 import {
@@ -108,6 +109,10 @@ export function ProductExplorer({
   // `?nhom=c` (từ khối gợi ý phụ kiện ở trang chi tiết): cuộn tới mẫu đầu tiên
   // của nhóm đó trong mục Phụ kiện.
   const [nhomCanToi, setNhomCanToi] = useState<string | null>(null);
+  // Ngày hôm nay (giờ VN) để xoay vòng thứ tự theo ngày. Chốt SAU khi dựng (null lúc
+  // SSR) để HTML máy chủ và lần vẽ đầu của trình duyệt giống nhau — khỏi lỗi hydration.
+  const [ngayXoay, setNgayXoay] = useState<string | null>(null);
+  useEffect(() => setNgayXoay(ngayVietNam()), []);
 
   // Facet từ dữ liệu thật.
   const brands = useMemo(
@@ -256,8 +261,13 @@ export function ProductExplorer({
           a.name.localeCompare(b.name, 'vi'),
       );
     }
+    // Mặc định (không tìm, không sắp theo giá/tên): 3 mẫu mới xen 1 mẫu cũ, mẫu cũ xoay
+    // theo ngày để hàng nhập lâu không chìm mãi (chủ shop 16/12/2026). Mỗi tab xoay riêng.
+    if (ngayXoay && !query) {
+      return xoayVongTheoNgay(list, ngayXoay, (p) => Boolean(p.image), filters.category);
+    }
     return list;
-  }, [products, filters, thuTuMoiVe]);
+  }, [products, filters, thuTuMoiVe, ngayXoay]);
 
   const viTriNhom = useMemo(
     () =>

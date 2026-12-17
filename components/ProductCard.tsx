@@ -1,4 +1,5 @@
 import { AnhHienDan } from '@/components/AnhHienDan';
+import { ClipTuChay } from '@/components/ClipTuChay';
 import Link from 'next/link';
 import type { Product } from '@/types/product';
 import { formatVnd, GLASS_BLUR_DATA_URL, listRentPrice } from '@/lib/format';
@@ -48,6 +49,8 @@ export function ProductCard({
 
           {/* Nhãn loại ("Áo dài", "Pháp phục"…) góc trên ảnh đã bỏ theo yêu
               cầu chủ shop 02/10/2026. */}
+
+          {product.clip && <ClipTuChay src={product.clip} />}
 
           <NhanNoiBat hot={product.hot} isNew={product.isNew && !hideNew} />
 
