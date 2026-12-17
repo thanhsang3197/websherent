@@ -30,7 +30,7 @@ export function AlbumCard({
     <LinkCoSuKien
       href={`/album/${album.slug}`}
       suKien={{ loai: 'album', viTri, ten: album.ten }}
-      className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-tint shadow-md ring-1 ring-white/70 transition-all duration-300 hover:shadow-glass-hover hover:ring-accent/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
+      className="group relative block aspect-[4/5] overflow-hidden rounded-2xl bg-tint shadow-md ring-1 ring-white/70 transition-shadow duration-300 hover:shadow-glass-hover hover:ring-accent/50 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent"
     >
       {album.anhBia ? (
         <Image

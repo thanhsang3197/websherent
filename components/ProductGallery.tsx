@@ -140,7 +140,7 @@ export function ProductGallery({
             aria-hidden="true"
             className="arch absolute -right-3 -top-3 hidden h-full w-full border border-accent/40 sm:block"
           />
-          <div className="relative aspect-[3/4] w-full overflow-hidden bg-tint max-sm:rounded-b-[28px] sm:arch">
+          <div className="vt-anh-sp relative aspect-[3/4] w-full overflow-hidden bg-tint max-sm:rounded-b-[28px] sm:arch">
             {lopPhu}
             {images.length > 0 ? (
               <>
@@ -203,7 +203,7 @@ export function ProductGallery({
                         className="flex h-6 items-center"
                       >
                         <span
-                          className={`block h-1.5 rounded-full bg-white shadow-[0_0_4px_rgba(0,0,0,0.35)] transition-all duration-300 ${
+                          className={`block h-1.5 rounded-full bg-white shadow-[0_0_4px_rgba(0,0,0,0.35)] transition-[width,opacity] duration-300 ${
                             i === active ? 'w-5' : 'w-1.5 opacity-60'
                           }`}
                         />

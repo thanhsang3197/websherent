@@ -22,7 +22,7 @@ export function AlbumSection({ albums }: { albums: Album[] }) {
 
   return (
     <section className="container-content py-5 sm:py-10" aria-labelledby="album-tieu-de">
-      <div className="flex items-end justify-between gap-4">
+      <div className="flex items-end justify-between gap-4" data-reveal>
         <h2 id="album-tieu-de" className="font-serif text-2xl text-ink sm:text-3xl">
           Album tuyển chọn
         </h2>

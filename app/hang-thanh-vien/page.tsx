@@ -13,7 +13,6 @@ import { TrackedContactLink } from '@/components/TrackedContactLink';
 import { HangHero, type MucHero } from '@/components/hang/HangHero';
 import { HangTinh } from '@/components/hang/HangTinh';
 import { HangHoiDap, type PhieuHoiDap } from '@/components/hang/HangHoiDap';
-import { RevealRoot } from '@/components/hang/RevealRoot';
 
 // ISR 1 giờ, cùng nhịp với dữ liệu hạng (lib/internal-api.ts): shop sửa ngưỡng
 // hay quyền lợi ở app (Khách hàng → tab Hạng KH) là trang đổi theo, không cần deploy.
@@ -185,7 +184,6 @@ export default async function HangThanhVienPage() {
   return (
     <>
       <JsonLd data={breadcrumb} id="ld-breadcrumb-hang" />
-      <RevealRoot />
 
       <HangHero items={mucHero}>
         {/* Một trục giữa cho cả khối: tiêu đề, câu dẫn, nút và dải thẻ bên dưới. */}

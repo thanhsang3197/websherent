@@ -97,7 +97,7 @@ export function GoiYPhuKien({
             <Link
               href={`/?loai=phu-kien&nhom=${encodeURIComponent(nhomPhuKien(p))}#san-pham`}
               aria-label={`Xem phụ kiện nhóm ${TEN_NHOM[nhomPhuKien(p)] ?? p.name.replace(/\s*\d.*$/, '')}`}
-              className="group relative block aspect-square overflow-hidden rounded-xl bg-tint shadow-sm ring-1 ring-white/70 transition-all hover:shadow-md hover:ring-accent/50"
+              className="group relative block aspect-square overflow-hidden rounded-xl bg-tint shadow-sm ring-1 ring-white/70 transition-shadow hover:shadow-md hover:ring-accent/50"
             >
               <Image
                 src={p.image as string}

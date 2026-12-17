@@ -16,6 +16,16 @@
   --muted: 94 83 87; /* #5E5357 chữ phụ */
   --hairline: 237 226 229; /* #EDE2E5 đường kẻ mảnh */
   --tint: 252 228 236; /* #FCE4EC nền nhấn nhạt */
+
+  /*
+    Bộ chuyển động chung (18/12/2026). Chỉ dùng mấy đường cong này cho cả web
+    để mọi hiệu ứng "cùng một nhịp": hiện ra thì lướt nhanh rồi chậm dần (ra),
+    biến mất thì nhanh dần (vao), đổi qua lại giữa hai trạng thái (chuyen).
+    Tailwind: ease-ra / ease-vao / ease-chuyen; `transition` mặc định = ra.
+  */
+  --ease-ra: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-vao: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-chuyen: cubic-bezier(0.65, 0, 0.35, 1);
 }
 
 @layer base {
@@ -99,9 +109,11 @@
   }
 
   .glass-header {
-    background: rgba(252, 250, 246, 0.75);
-    backdrop-filter: blur(20px) saturate(180%);
-    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    /* Blur 12px + nền đục hơn: nhìn như cũ nhưng nhẹ máy hơn nhiều khi cuộn
+       (thanh này dính trên đầu, trình duyệt phải làm mờ lại từng khung hình). */
+    background: rgba(252, 250, 246, 0.86);
+    backdrop-filter: blur(12px) saturate(160%);
+    -webkit-backdrop-filter: blur(12px) saturate(160%);
     border-bottom: 1px solid rgba(255, 255, 255, 0.6);
   }
 
@@ -110,7 +122,10 @@
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(228, 218, 206, 0.8);
-    transition: all 0.25s ease;
+    transition:
+      background-color 250ms var(--ease-ra),
+      border-color 250ms var(--ease-ra),
+      box-shadow 250ms var(--ease-ra);
   }
   .glass-input:focus {
     background: rgba(255, 255, 255, 0.9);
@@ -158,7 +173,17 @@
     font-weight: 700;
     font-size: 0.95rem;
     line-height: 1.2;
-    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    transition:
+      transform 250ms var(--ease-ra),
+      box-shadow 250ms var(--ease-ra),
+      background-color 250ms var(--ease-ra),
+      border-color 250ms var(--ease-ra),
+      color 250ms var(--ease-ra);
+  }
+  /* Bấm là lún nhẹ, thả ra là nảy về: cảm giác "chạm được" trên điện thoại. */
+  .btn:active {
+    transform: scale(0.97);
+    transition-duration: 100ms;
   }
 
   .btn-primary {
@@ -167,9 +192,11 @@
     border: 1px solid rgba(255, 255, 255, 0.3);
     box-shadow: 0 8px 20px -4px rgba(201, 42, 98, 0.4);
   }
-  .btn-primary:hover {
-    transform: translateY(-1px);
-    box-shadow: 0 12px 24px -4px rgba(201, 42, 98, 0.5);
+  @media (hover: hover) {
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -4px rgba(201, 42, 98, 0.5);
+    }
   }
 
   .btn-outline {
@@ -180,10 +207,12 @@
     color: rgb(var(--accent-dark));
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
   }
-  .btn-outline:hover {
-    background: rgba(255, 255, 255, 0.7);
-    border-color: rgb(var(--accent));
-    transform: translateY(-1px);
+  @media (hover: hover) {
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.7);
+      border-color: rgb(var(--accent));
+      transform: translateY(-1px);
+    }
   }
 }
 
@@ -297,7 +326,8 @@
 
 /* --- Trang /hang-thanh-vien --------------------------------------------- */
 
-/* Hiện dần khi cuộn tới (components/hang/RevealRoot.tsx). Chỉ ẩn khi JS đã
+/* Hiện dần khi cuộn tới, MỌI trang (components/hang/RevealRoot.tsx, gắn ở
+   app/layout.tsx; gắn `data-reveal` lên phần muốn hiện dần). Chỉ ẩn khi JS đã
    gắn lớp `reveal-san`, nên không có JS thì mọi thứ vẫn hiện đủ. */
 .reveal-san [data-reveal] {
   opacity: 0;
@@ -714,5 +744,92 @@ html {
     align-self: start;
     margin-top: 0.75rem;
     min-height: 0;
+  }
+}
+
+/*
+  Quầng sáng nền (app/layout.tsx, 18/12/2026): đưa mỗi khối lên lớp riêng của
+  card đồ hoạ. Trình duyệt làm mờ (blur 100px+) MỘT lần rồi chỉ dời lớp đó,
+  thay vì tính lại vệt mờ ở mỗi khung hình — hết giật trên laptop yếu.
+*/
+.blob-nen {
+  will-change: transform;
+}
+
+/* --- Chuyển trang (18/12/2026) ------------------------------------------ */
+
+/* Đổi trang: nội dung mới mờ dần lên, nhích nhẹ (app/template.tsx). Kết thúc
+   bằng `transform: none` để không giữ lớp transform làm lệch phần `fixed`. */
+@keyframes trang-vao {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.trang-vao {
+  animation: trang-vao 420ms var(--ease-ra) both;
+}
+
+/* Ảnh sản phẩm "bay" từ thẻ trong lưới lên khung ảnh lớn ở trang chi tiết
+   (lib/chuyen-trang.ts). Chỉ trình duyệt có View Transitions mới chạy. */
+.vt-anh-sp {
+  view-transition-name: anh-sp;
+}
+::view-transition-group(anh-sp) {
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease-ra);
+}
+::view-transition-old(anh-sp),
+::view-transition-new(anh-sp) {
+  height: 100%;
+  object-fit: cover;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 320ms;
+}
+@media (prefers-reduced-motion: reduce) {
+  .trang-vao { animation: none; }
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* --- Header khi cuộn (components/Header.tsx, 18/12/2026) ------------------ */
+/* Chỉ đổi bóng + thu logo bằng transform: chiều cao header giữ nguyên, nên các
+   thanh dính bên dưới (top-[5.3rem]…) không lệch. */
+.glass-header {
+  transition:
+    box-shadow 300ms var(--ease-ra),
+    background-color 300ms var(--ease-ra);
+}
+.glass-header[data-cuon] {
+  background-color: rgba(252, 250, 246, 0.94);
+  box-shadow: 0 8px 24px -16px rgba(30, 26, 27, 0.25);
+}
+.logo-dau {
+  transform-origin: left center;
+  transition: transform 300ms var(--ease-ra);
+}
+.glass-header[data-cuon] .logo-dau {
+  transform: scale(0.92);
+}
+
+/* --- Hỏi đáp <details> mở/đóng có trượt (18/12/2026) ---------------------- */
+/* Chỉ trình duyệt hiểu `interpolate-size` (Chrome/Edge mới) mới trượt; nơi
+   khác vẫn mở/đóng tức thì như cũ. */
+@supports (interpolate-size: allow-keywords) {
+  :root {
+    interpolate-size: allow-keywords;
+  }
+  details::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition:
+      block-size 380ms var(--ease-chuyen),
+      content-visibility 380ms allow-discrete;
+  }
+  details[open]::details-content {
+    block-size: auto;
   }
 }

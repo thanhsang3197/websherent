@@ -174,7 +174,7 @@ export function SaleGrid({ products }: { products: Product[] }) {
       ) : (
         <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-4">
           {visibleItems.map((product, i) => (
-            <li key={product.id} className="flex">
+            <li key={product.id} className="flex" data-reveal>
               <SaleCard product={product} priority={i < 4} nen={NEN_O[i % NEN_O.length]} flash={flash.has(product.id)} />
             </li>
           ))}

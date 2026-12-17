@@ -1,6 +1,6 @@
 import { AnhHienDan } from '@/components/AnhHienDan';
 import { ClipTuChay } from '@/components/ClipTuChay';
-import Link from 'next/link';
+import { LinkChuyenAnh } from '@/components/LinkChuyenAnh';
 import type { Product } from '@/types/product';
 import { formatVnd, GLASS_BLUR_DATA_URL, listRentPrice } from '@/lib/format';
 import { siteConfig } from '@/lib/site-config';
@@ -27,11 +27,11 @@ export function ProductCard({
   const kemCccd = product.depositPrice > 0 ? tienCocKemCccd(product) : null;
   return (
     <div className="the-sp group relative">
-      <Link
+      <LinkChuyenAnh
         href={`/san-pham/${product.slug}`}
         className="block focus:outline-none"
       >
-        <div className="the-sp-anh arch relative aspect-[3/4] overflow-hidden bg-tint shadow-md ring-1 ring-white/70 transition-all duration-300 group-hover:shadow-glass-hover group-hover:ring-accent/50 group-focus-visible:ring-2 group-focus-visible:ring-accent">
+        <div className="the-sp-anh arch relative aspect-[3/4] overflow-hidden bg-tint shadow-md ring-1 ring-white/70 transition-shadow duration-300 group-hover:shadow-glass-hover group-hover:ring-accent/50 group-focus-visible:ring-2 group-focus-visible:ring-accent">
           {product.image ? (
             <AnhHienDan
               src={product.image}
@@ -147,7 +147,7 @@ export function ProductCard({
           )}
           </div>
         </div>
-      </Link>
+      </LinkChuyenAnh>
 
       {/* Lớp phủ cùng khung ảnh 3:4 — chỉ nút ♡ nhận bấm, phần còn lại để
           cú bấm rơi xuống link bên dưới. */}

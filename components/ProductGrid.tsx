@@ -35,7 +35,7 @@ export function ProductGrid({
     <>
       <ul className="luoi-sp grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
         {visibleItems.map((product, i) => (
-          <li key={product.id} data-ma={product.id}>
+          <li key={product.id} data-ma={product.id} data-reveal>
             <ProductCard
               product={product}
               priority={i < priorityCount}

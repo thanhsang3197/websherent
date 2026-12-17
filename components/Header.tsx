@@ -23,6 +23,26 @@ export function Header({ coAlbum = false }: { coAlbum?: boolean }) {
   const [bangMo, setBangMo] = useState<'them' | 'lien-he' | null>(null);
   const navRef = useRef<HTMLElement>(null);
   const tui = useTuiDo();
+  // Đã cuộn khỏi đầu trang: header đổ bóng, logo thu nhỏ chút (18/12/2026).
+  // Không ẩn header khi cuộn — thanh ưu đãi dính cùng phải luôn thấy.
+  const [daCuon, setDaCuon] = useState(false);
+
+  useEffect(() => {
+    let cho = 0;
+    const xem = () => {
+      cho = 0;
+      setDaCuon(window.scrollY > 12);
+    };
+    const onScroll = () => {
+      if (!cho) cho = requestAnimationFrame(xem);
+    };
+    xem();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      cancelAnimationFrame(cho);
+    };
+  }, []);
 
   // Bảng thả xuống (desktop) đóng khi bấm ra ngoài hoặc nhấn Esc.
   useEffect(() => {
@@ -59,7 +79,7 @@ export function Header({ coAlbum = false }: { coAlbum?: boolean }) {
   const navThem = nav.filter((item) => item.href !== '/' && !NAV_CHINH.includes(item.href));
 
   return (
-    <header className="glass-header">
+    <header className="glass-header" data-cuon={daCuon ? '' : undefined}>
       {/*
         Điện thoại: header thấp (~48px thay vì 64px) — chủ shop 15/10/2026 muốn
         nhường chỗ cho ảnh/sản phẩm bên dưới, vì header + thanh ưu đãi dính
@@ -68,7 +88,7 @@ export function Header({ coAlbum = false }: { coAlbum?: boolean }) {
       <div className="container-content flex min-h-12 items-center justify-between gap-3 py-1.5 sm:min-h-16 sm:py-3">
         <Link
           href="/"
-          className="font-logo text-2xl font-bold uppercase leading-none tracking-wide text-ink sm:text-4xl"
+          className="logo-dau font-logo text-2xl font-bold uppercase leading-none tracking-wide text-ink sm:text-4xl"
           aria-label={`${siteConfig.name} — về trang chủ`}
         >
           {siteConfig.name}

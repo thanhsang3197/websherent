@@ -5,6 +5,9 @@ import type { Config } from 'tailwindcss';
  * globals.css (:root) để hỗ trợ opacity modifier của Tailwind (vd bg-accent/10).
  */
 const config: Config = {
+  // Hiệu ứng `hover:` chỉ bật trên máy có chuột: điện thoại không bị "dính"
+  // trạng thái rê chuột sau khi chạm (18/12/2026).
+  future: { hoverOnlyWhenSupported: true },
   content: [
     './app/**/*.{ts,tsx}',
     './components/**/*.{ts,tsx}',
@@ -57,6 +60,16 @@ const config: Config = {
         'glass-hover': '0 12px 40px 0 rgba(201, 42, 98, 0.16)',
         'glass-lg': '0 20px 50px 0 rgba(42, 38, 34, 0.12)',
         'glass-glow': '0 0 25px 0 rgba(201, 42, 98, 0.3)',
+      },
+      // Bộ chuyển động chung, khớp biến --ease-* trong globals.css.
+      transitionTimingFunction: {
+        DEFAULT: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        ra: 'cubic-bezier(0.16, 1, 0.3, 1)',
+        vao: 'cubic-bezier(0.7, 0, 0.84, 0)',
+        chuyen: 'cubic-bezier(0.65, 0, 0.35, 1)',
+      },
+      transitionDuration: {
+        DEFAULT: '200ms',
       },
       keyframes: {
         'fade-up': {

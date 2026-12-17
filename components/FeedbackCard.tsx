@@ -49,7 +49,7 @@ export function FeedbackCard({
   );
 
   const vo =
-    'group block w-full overflow-hidden rounded-2xl bg-surface text-left shadow-glass ring-1 ring-hairline transition-all duration-300 hover:shadow-glass-hover hover:ring-accent/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
+    'group block w-full overflow-hidden rounded-2xl bg-surface text-left shadow-glass ring-1 ring-hairline transition-shadow duration-300 hover:shadow-glass-hover hover:ring-accent/40 focus:outline-none focus-visible:ring-2 focus-visible:ring-accent';
 
   const khung = kieu === 'dai' ? 'aspect-[4/5]' : tiLe;
 

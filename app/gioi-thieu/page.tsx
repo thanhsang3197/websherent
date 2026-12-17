@@ -10,7 +10,6 @@ import { JsonLd } from '@/components/JsonLd';
 import { Brand } from '@/components/Brand';
 import { ACoSuKien } from '@/components/LinkCoSuKien';
 import { TrackedContactLink } from '@/components/TrackedContactLink';
-import { RevealRoot } from '@/components/hang/RevealRoot';
 import { SanKhau } from '@/components/gioi-thieu/SanKhau';
 import { TrangThaiMoCua } from '@/components/gioi-thieu/TrangThaiMoCua';
 
@@ -90,7 +89,6 @@ export default async function GioiThieuPage() {
   return (
     <>
       <JsonLd data={breadcrumb} id="ld-breadcrumb-about" />
-      <RevealRoot />
 
       {/*
         Sân khấu chia đôi: gương vòm đứng yên bên trái, chữ cuộn bên phải.

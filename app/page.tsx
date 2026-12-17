@@ -143,7 +143,7 @@ export default async function HomePage() {
 
       {/* Bộ sưu tập + bộ lọc */}
       <section id="san-pham" className="container-content scroll-mt-28 pb-16 pt-5 sm:pt-16">
-        <header className="mb-8">
+        <header className="mb-8" data-reveal>
           <p className="text-xs font-semibold uppercase tracking-[0.2em] text-ink">
             Bộ sưu tập
           </p>
@@ -166,7 +166,7 @@ export default async function HomePage() {
         ẩn hẳn, khỏi dẫn khách sang một trang trống.
       */}
       {saleCount > 0 && (
-        <section className="container-content pb-16">
+        <section className="container-content pb-16" data-reveal>
           {/*
             Cả khối là một link lớn (23/10/2026): khung màu đất nung nhạt, giá
             "chỉ từ" in to, kèm ảnh vài mẫu đang pass để khách thấy ngay là có

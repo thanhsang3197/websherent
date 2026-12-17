@@ -39,7 +39,7 @@ export function StickyContactBar() {
   return (
     <div
       aria-hidden={!visible}
-      className={`fixed bottom-5 right-4 z-30 flex flex-col items-center gap-3 transition-all duration-300 md:hidden ${
+      className={`fixed bottom-5 right-4 z-30 flex flex-col items-center gap-3 transition-[opacity,transform] duration-300 md:hidden ${
         visible
           ? 'translate-y-0 scale-100 opacity-100'
           : 'pointer-events-none translate-y-3 scale-90 opacity-0'

@@ -14,6 +14,7 @@ import { ThanhDuoi } from '@/components/ThanhDuoi';
 import { LienHeSheet } from '@/components/LienHeSheet';
 import { ThongBao } from '@/components/ThongBao';
 import { GoogleAnalytics } from '@/components/GoogleAnalytics';
+import { RevealRoot } from '@/components/hang/RevealRoot';
 
 // Tiêu đề + logo: Playfair Display. Nội dung: Be Vietnam Pro (đủ dấu tiếng Việt).
 const serif = Playfair_Display({
@@ -119,9 +120,9 @@ export default async function RootLayout({
           tầm trung. Từ md trở lên giữ đủ 3 quầng chuyển động như cũ.
         */}
         <div className="pointer-events-none fixed inset-0 z-[-1] overflow-hidden" aria-hidden="true">
-          <div className="absolute -left-20 -top-20 h-[500px] w-[500px] rounded-full bg-gradient-to-br from-accent/12 to-amber-200/15 blur-[100px] md:animate-fluid-blob" />
-          <div className="absolute -right-20 top-1/3 hidden h-[600px] w-[600px] rounded-full bg-gradient-to-br from-rose-300/10 to-accent/10 blur-[120px] md:block md:animate-fluid-blob-slow" />
-          <div className="absolute bottom-10 left-1/4 hidden h-[550px] w-[550px] rounded-full bg-gradient-to-tr from-amber-300/10 to-accent/8 blur-[110px] md:block md:animate-fluid-blob" />
+          <div className="absolute -left-20 -top-20 h-[500px] w-[500px] blob-nen rounded-full bg-gradient-to-br from-accent/12 to-amber-200/15 blur-[100px] md:animate-fluid-blob" />
+          <div className="absolute -right-20 top-1/3 hidden h-[600px] w-[600px] blob-nen rounded-full bg-gradient-to-br from-rose-300/10 to-accent/10 blur-[120px] md:block md:animate-fluid-blob-slow" />
+          <div className="absolute bottom-10 left-1/4 hidden h-[550px] w-[550px] blob-nen rounded-full bg-gradient-to-tr from-amber-300/10 to-accent/8 blur-[110px] md:block md:animate-fluid-blob" />
         </div>
 
         {/* JSON-LD LocalBusiness — hiện trên mọi trang cho SEO & GEO. */}
@@ -144,6 +145,7 @@ export default async function RootLayout({
         <ThanhDuoi />
         <LienHeSheet />
         <ThongBao />
+        <RevealRoot />
         <Analytics />
         <GoogleAnalytics />
         <TheoDoiChepSo />

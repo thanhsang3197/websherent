@@ -9,7 +9,6 @@ import { GLASS_BLUR_DATA_URL } from '@/lib/format';
 import type { Product, ProductCategory } from '@/types/product';
 import { JsonLd } from '@/components/JsonLd';
 import { TrackedContactLink } from '@/components/TrackedContactLink';
-import { RevealRoot } from '@/components/hang/RevealRoot';
 import { TrangThaiMoCua } from '@/components/gioi-thieu/TrangThaiMoCua';
 
 // ISR 1 giờ: ảnh trên trang đi theo catalogue bên app.
@@ -125,7 +124,6 @@ export default async function FaqPage() {
     <>
       <JsonLd data={faqJsonLd(faqItems)} id="ld-faq" />
       <JsonLd data={breadcrumb} id="ld-breadcrumb-faq" />
-      <RevealRoot />
 
       {/* Đầu trang: chữ bên trái, khảm ảnh đầm trên nền đậm hơn một bậc bên phải. */}
       <section className="grid md:min-h-[calc(100svh-6.5rem)] md:grid-cols-2">

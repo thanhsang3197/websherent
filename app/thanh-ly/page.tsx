@@ -10,7 +10,6 @@ import { FlashSaleThanhLy } from '@/components/FlashSaleThanhLy';
 import { GioMuaThanhLy, IconQua } from '@/components/GioMuaThanhLy';
 import { QUA_TANG } from '@/lib/gio-mua-mon';
 import { PHAN_TRAM_FLASH, SO_MAU_FLASH } from '@/lib/flash-sale';
-import { RevealRoot } from '@/components/hang/RevealRoot';
 import type { Product } from '@/types/product';
 
 // ISR giống các trang khác. Khi shop sửa giá pass bên app nội bộ, app gọi
@@ -95,7 +94,6 @@ export default async function ThanhLyPage() {
 
   return (
     <>
-      <RevealRoot />
 
       {/* Đầu trang GỌN (chủ shop chốt 14/11/2026): khách mở trang là thấy mẫu
           ngay, không phải cuộn qua một màn hình chữ. */}

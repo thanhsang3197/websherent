@@ -124,7 +124,7 @@ export function FeedbackLightbox({ fb, onDong }: { fb: Feedback; onDong: () => v
                 {anh.map((url, i) => (
                   <span
                     key={url}
-                    className={`h-1.5 rounded-full transition-all ${
+                    className={`h-1.5 rounded-full transition-[width,background-color] duration-300 ${
                       i === dangXem ? 'w-5 bg-accent-dark' : 'w-1.5 bg-ink/25'
                     }`}
                   />

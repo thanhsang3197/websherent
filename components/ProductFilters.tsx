@@ -147,7 +147,7 @@ export function ProductFilters({
           type="button"
           aria-pressed={filters.category === 'moi-ve'}
           onClick={() => onChange({ category: filters.category === 'moi-ve' ? 'all' : 'moi-ve' })}
-          className={`flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-3 text-sm font-semibold transition-all ${
+          className={`flex shrink-0 items-center gap-1 whitespace-nowrap rounded-full px-3.5 py-3 text-sm font-semibold transition ${
             filters.category === 'moi-ve'
               ? 'bg-gradient-to-r from-accent to-accent-dark text-surface shadow-md'
               : 'bg-accent/10 text-accent-dark ring-1 ring-inset ring-accent/30 hover:bg-accent/20'
@@ -175,7 +175,7 @@ export function ProductFilters({
                 type="button"
                 aria-pressed={active}
                 onClick={() => onChange({ category: c.id })}
-                className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-medium transition-all sm:flex-1 sm:rounded-full sm:px-3.5 sm:py-2 sm:text-sm ${
+                className={`whitespace-nowrap rounded-xl px-2 py-1.5 text-xs font-medium transition sm:flex-1 sm:rounded-full sm:px-3.5 sm:py-2 sm:text-sm ${
                   active
                     ? 'bg-gradient-to-r from-accent to-accent-dark text-surface shadow-md'
                     : 'text-ink/80 hover:bg-white/40 hover:text-accent-dark'

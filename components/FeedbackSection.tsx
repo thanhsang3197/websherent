@@ -38,7 +38,7 @@ export function FeedbackSection({ feedback }: { feedback: Feedback[] }) {
   const loi = items.find((f) => f.loiKhach)?.loiKhach ?? null;
 
   return (
-    <section className="container-content pb-8" aria-labelledby="feedback-tieu-de">
+    <section className="container-content pb-8" aria-labelledby="feedback-tieu-de" data-reveal>
       <Link
         href="/feedback"
         className="group grid items-center gap-6 overflow-hidden rounded-2xl border border-hairline bg-surface/70 p-5 shadow-glass transition-shadow hover:shadow-glass-hover sm:p-8 md:grid-cols-[auto_1fr] md:gap-10"
