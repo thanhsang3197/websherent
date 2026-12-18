@@ -276,7 +276,9 @@ export function groupProducts(products: Product[]): Product[] {
       tagPrice: members.find((m) => m.tagPrice != null)?.tagPrice ?? null,
       // Video thường chỉ gắn vào một size -> lấy dòng ĐẦU TIÊN có link.
       video: members.find((m) => m.video)?.video ?? null,
+      // Clip 2 lấy CÙNG dòng với clip 1, để 2 clip luôn là của một chiếc.
       clip: members.find((m) => m.clip)?.clip ?? null,
+      clip2: members.find((m) => m.clip)?.clip2 ?? null,
     };
   });
 }

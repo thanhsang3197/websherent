@@ -76,6 +76,8 @@ interface SanPhamApi {
 
   /** Clip mp4 tự chạy trên thẻ. Optional vì API trước migration chưa có. */
   clip?: string | null;
+  /** Clip thứ 2, phát nối sau `clip`. Optional vì API trước 18/12/2026 chưa có. */
+  clip_2?: string | null;
 
   // --- Thanh lý (pass mẫu) --- 3 trường dưới đây LÀ TUỲ CHỌN.
   // API cũ chưa có chúng; khi đó `sale` = null và trang /thanh-ly trống, chứ
@@ -220,6 +222,7 @@ function mapSanPham(item: SanPhamApi): Product {
     sale: mapSale(item),
     video: (item.video ?? '').trim() || null,
     clip: (item.clip ?? '').trim() || null,
+    clip2: (item.clip_2 ?? '').trim() || null,
     // NEW do app quyết (ngày nhập 14 ngày / chọn tay). API cũ chưa có `moi`
     // thì tạm lấy khu "Mới về" — `typeof` vì thứ tự 0 vẫn là nằm trong khối.
     isNew:

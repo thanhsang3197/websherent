@@ -88,6 +88,8 @@ export interface Product {
   video?: string | null;
   /** Clip mp4 (Vercel Blob) tự chạy trên thẻ mẫu. */
   clip?: string | null;
+  /** Clip thứ 2, phát nối sau `clip` rồi quay lại clip 1. */
+  clip2?: string | null;
   /**
    * Nhãn NEW: app tính sẵn (ngày nhập trong 14 ngày, hoặc nhân viên chọn
    * tay). Optional vì Google Sheets và mock-data không có.

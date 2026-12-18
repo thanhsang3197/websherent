@@ -50,7 +50,7 @@ export function ProductCard({
           {/* Nhãn loại ("Áo dài", "Pháp phục"…) góc trên ảnh đã bỏ theo yêu
               cầu chủ shop 02/10/2026. */}
 
-          {product.clip && <ClipTuChay src={product.clip} />}
+          {product.clip && <ClipTuChay src={product.clip} src2={product.clip2} />}
 
           <NhanNoiBat hot={product.hot} isNew={product.isNew && !hideNew} />
 
