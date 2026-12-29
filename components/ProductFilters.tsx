@@ -95,7 +95,7 @@ export function ProductFilters({
   }
 
   return (
-    <div className="rounded-3xl glass-panel p-4 shadow-glass sm:p-6">
+    <div className="rounded-3xl glass-panel border-2 border-accent/60 p-4 shadow-glass sm:p-6">
       {/*
         Tìm kiếm + nút "Mới về" chung một hàng (16/11/2026): "Mới về" không
         phải loại đồ nên không chen vào lưới loại 3 × 2 — để riêng, nổi màu, và
